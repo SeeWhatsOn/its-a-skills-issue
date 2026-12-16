@@ -1,5 +1,6 @@
 {
   "name": "its-a-skills-issue",
+  "description": "Agent skills that work in Claude Code, Cursor and other agents.",
   "owner": { "name": "Chris Watson" },
   "plugins": [
     {

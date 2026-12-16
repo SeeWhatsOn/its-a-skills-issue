@@ -25,7 +25,7 @@ Use one or two per issue. When everything is highlighted, nothing stands out.
 
 ## Folds
 
-```markdown
+````markdown
 <details>
 <summary>Full error log</summary>
 
@@ -34,7 +34,7 @@ Use one or two per issue. When everything is highlighted, nothing stands out.
 ```
 
 </details>
-```
+````
 
 Leave a blank line after `<summary>…</summary>` and before `</details>`, or the Markdown inside won't render.
 
