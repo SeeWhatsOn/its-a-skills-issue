@@ -48,6 +48,7 @@ ln -s "$PWD" ~/.cursor/plugins/local/its-a-skills-issue
 | Path | What's there |
 |---|---|
 | `skills/` | One folder per skill |
+| `evals/` | Rewrites each issue in `cases/` with and without the skill, and saves both to `outputs/` to compare. Run `node evals/try-skill.ts` from the repo root |
 | `.claude-plugin/` | Claude Code manifest and marketplace file |
 | `.cursor-plugin/` | Cursor manifest |
 | `plugin.json` | Open-standard manifest for other agents |

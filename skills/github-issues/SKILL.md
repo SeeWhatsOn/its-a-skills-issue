@@ -1,17 +1,36 @@
 ---
 name: github-issues
-description: Write or rewrite GitHub issues that are short, scannable and visual, using GitHub's own formatting (tables, task lists, callouts, folds, the right Mermaid type) and, when an issue needs more context, an HTML issue artifact attached with `gh issue artifact`. Use this whenever the user asks to open, draft, write, file, tidy up, restructure or "make nicer" a GitHub issue, proposal, RFC, bug report, feature request, meeting or community-call issue, or asks to attach a screenshot, explainer page or document to an issue, even if they don't say "skill" or "format". Not for PR bodies (use the PR skill) or for comments on an existing thread.
+description: Write or rewrite GitHub issues that are short, scannable and visual, using GitHub's own formatting (tables, task lists, callouts, folds, the right Mermaid type) and, when an issue needs more context, an HTML issue artifact, such as an animated walkthrough of how data moves, attached with `gh issue artifact`. Use this whenever the user asks to open, draft, write, file, tidy up, restructure or "make nicer" a GitHub issue, proposal, RFC, bug report, feature request, meeting or community-call issue, or asks to attach a screenshot, explainer page or document to an issue, even if they don't say "skill" or "format". Not for PR bodies (use the PR skill) or for comments on an existing thread.
 ---
 
 # Writing GitHub issues
 
-Readers skim issues on a phone between meetings. A good issue gets its point across in ten seconds, and the detail is there if they want it. Everything below follows from that.
+Readers skim issues on a phone between meetings, and many aren't developers: product managers, writers, tech leads, people new to the project. A good issue gets its point across to all of them in ten seconds, and the technical detail is there for whoever does the work. Everything below follows from that.
+
+## Build it up in layers
+
+Go from simple to detailed, so readers can stop as soon as they have what they need:
+
+1. **The simple version** (What and Why): what happens and who it affects, in everyday words.
+2. **How it fits together**: the main parts, what each one does, and what passes between them. Usually one diagram and two or three sentences.
+3. **Technical details**: only what someone needs to do the work, such as file paths, function names, code and limits.
+4. **Words used here**: a short glossary at the bottom, to look things up in.
+
+Explain a term in a few words where it first appears, even if it's in the glossary too. Nobody should have to scroll away to understand a sentence. If the source doesn't say what a term means and you aren't sure, ask instead of guessing.
+
+Use only the layers the issue needs:
+
+| Size | Layers |
+|---|---|
+| Small: one bug or task | The simple version, plus a few lines of technical details if there are any. Explain terms as you go, with no glossary. A still diagram is enough, so no animated page unless the user asks for one. |
+| Medium: several parts involved | Add "How it fits together". Add a glossary only if there are about four or more project terms. |
+| Large: an epic, PRD or proposal | All four. List the separate pieces of work as proposed sub-issues, each with a one-line result, and leave their detail for the sub-issues. |
 
 ## Workflow
 
 1. **Get the facts.** If you're editing an issue, read it first (`gh issue view <n> --json title,body,labels`) and save a copy of the body to the scratchpad, so the user can roll back.
 2. **Draft the body** with the layout below. Write it to a file and use `--body-file`, because shell quoting mangles Markdown.
-3. **Decide whether it needs an artifact** (see "Adding more context"). If it does, offer it. Don't add one unasked.
+3. **Choose the visual** (see "Visuals"). If the issue needs an animated page, make the HTML file along with the draft so the user can look at it. Attaching it is public, so only do that once they've agreed.
 4. **Post it** with `gh issue create --body-file` or `gh issue edit <n> --body-file`. Creating or editing an issue is public, so make sure the user asked for it. Drafting doesn't need permission.
 5. **Report back** in a few lines: the link and a small before/after table of what changed.
 
@@ -26,15 +45,34 @@ One or two sentences. What changes, for whom.
 ## Why
 - 2–5 bullets. Each a concrete problem, not a feeling.
 
+## How it fits together    ← medium and large issues
+A diagram, and two or three sentences on what each part does.
+
 ## Proposed changes        ← or "Steps to reproduce" / "Done when" for bugs and tasks
 - [ ] One checkable item per line
+
+## Done when
+- [ ] The result someone can check, not the work itself
 
 > [!IMPORTANT]
 > **Open questions: please reply below**
 > - …
 
+## Technical details       ← if there are any
+File paths, function names, code, limits.
+
+<details><summary>Words used here</summary>   ← large issues
+
+| Word | Meaning |
+|---|---|
+| … | … |
+
+</details>
+
 Related: #123
 ```
+
+If readers have to make a decision, put the `[!IMPORTANT]` callout straight after **What**.
 
 Adapt the headings to the kind of issue. A bug report needs "Steps to reproduce / Expected / Actual", not "Why". Keep **What** first whatever the type.
 
@@ -53,9 +91,18 @@ Adapt the headings to the kind of issue. A bug report needs "Steps to reproduce 
 
 See `references/github-markdown.md` for exact syntax and less common features.
 
-## Diagrams: only when they earn their place
+## Visuals
 
-Add a Mermaid diagram only when it shows **flow, order, state or timing** that a table or list can't. A diagram that repeats a table is clutter. Ask: "Would a reader learn something from this they didn't get from the text?" If not, leave it out.
+Show how things work instead of describing it. Pick the simplest one that does the job:
+
+| The issue is about | Use |
+|---|---|
+| One thing, with nothing interacting | No visual, or a screenshot if the user has one |
+| Comparing options, or before and after | A table |
+| Two or more parts passing something between them, or steps where order matters | A Mermaid diagram in the body |
+| Behaviour that's hard to picture from a still diagram: data going to the wrong place, timing, races, several steps across several parts | A Mermaid diagram in the body **and** an animated page |
+
+Label diagrams in everyday words ("Agent tells every app"), not function names, so anyone can follow them. A diagram that repeats a table is clutter.
 
 Pick the type that fits the content:
 
@@ -74,20 +121,27 @@ GitHub issues can have **artifacts** (public preview, `gh` 2.103+): documents, H
 
 | Need | Command |
 |---|---|
-| Visual explainer, comparison, mock-up, interactive diagram | `gh issue artifact create <n> page.html` |
+| Animated walkthrough, visual explainer, comparison, mock-up | `gh issue artifact create <n> page.html` |
 | A long spec, research notes or plan | `gh issue artifact create <n> notes.md` (add `--type plan` for a plan) |
 | A screenshot or GIF | `gh issue artifact create <n> notes.md --attach shot.png#alt text` (images go inside a Markdown artifact) |
 | A link to a Slack thread, prototype or doc | `gh issue artifact create <n> https://… --name 'Label'` |
 | Update an artifact (creates a new version) | `gh issue artifact edit <n> <artifact-no> --body-file page.html` |
 | Roll back | `gh issue artifact edit <n> <artifact-no> --restore-version <v>` |
 
-When to **offer** an HTML artifact: the issue is a proposal or decision with several moving parts, or it needs a visual that Markdown can't do well (layouts, side-by-side mock-ups, anything interactive). Skip it for bugs, small tasks and anything the body already covers.
+Pick a template:
+
+| The page needs to show | Start from |
+|---|---|
+| Data or messages moving between parts, or a process going wrong | `assets/animated-flow-template.html` |
+| Options side by side, key numbers, a timeline | `assets/explainer-template.html` |
+
+Write the page for someone who doesn't code, in the same order as the issue: the simple version, the moving picture, then the glossary. Leave the technical details in the issue. Each step says what happens in one or two plain sentences, and the moving label shows what's being sent. Show the step where it goes wrong, then what should happen instead. Skip the page for small tasks and anything the body already makes clear.
 
 Rules for HTML artifacts, and why:
-- **Keep the issue body complete on its own.** HTML opens as source first and readers must choose Preview, which shows a warning. Many won't click, so essentials never live only in the artifact.
+- **Keep the issue body complete on its own.** HTML opens as source first and readers must choose Preview, which shows a warning. Many won't click, and readers who aren't signed in to GitHub get only raw code with no Preview button. So essentials never live only in the artifact.
 - **Make it self-contained.** Inline the CSS and images, and don't use CDNs or remote fonts. The preview is sandboxed, and external requests may be blocked or look suspicious.
-- **Add little or no JavaScript.** It may not run in the sandbox, and HTML/CSS alone covers most explainers.
-- Start from `assets/explainer-template.html`, which already follows these rules and works in light and dark mode.
+- **Animate with CSS, not JavaScript.** Scripts may not run in the sandbox. Keep the page readable when nothing moves, because some readers turn motion off.
+- The templates already follow these rules, and work in light and dark mode. Replace all of their example text.
 - Mention the artifact in the body with one line, such as "📎 Visual overview attached as an artifact."
 
 ## Writing style

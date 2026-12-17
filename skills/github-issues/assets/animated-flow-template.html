@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+  Animated walkthrough for GitHub issue artifacts: shows data moving between
+  the parts of a system, one step at a time. CSS only, no JavaScript.
+
+  To adapt it (the bakery content below is only an example, replace all of it):
+  1. Set --parts on .stage to the number of parts, and list them in .parts.
+     Use 2 to 4 parts. Say what each one is in everyday words.
+  2. Write one .step per thing that happens. 3 to 6 steps is plenty.
+  3. Each .move needs --from and --to (part numbers, starting at 1). Add
+     class="move back" when data travels right to left, and "move bad" for the
+     step that goes wrong. Keep the packet label to a few words.
+  4. Give every step its own radio input and label. The ids must match the
+     numbers in the #s1…#s6 rules in the CSS.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an order reaches the oven</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --card: #f6f8fa; --go: #0969da; --bad: #cf222e; --on: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --card: #151b23; --go: #4493f8; --bad: #f85149; --on: #0d1117; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 36px 0 10px; }
+  .lede { color: var(--muted); font-size: 18px; margin: 0 0 24px; }
+
+  /* Step buttons: radio inputs, so they work without JavaScript */
+  .flow > input { position: absolute; opacity: 0; }
+  .flow > label { display: inline-block; margin: 0 6px 8px 0; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .flow > input:checked + label { background: var(--go); border-color: var(--go); color: var(--on); }
+  .flow > input:focus-visible + label { outline: 3px solid var(--fg); outline-offset: 2px; }
+
+  .stage { margin-top: 8px; padding: 20px 0 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .parts { display: grid; grid-template-columns: repeat(var(--parts), minmax(0, 1fr)); }
+  .part { margin: 0 6px; padding: 12px 8px; text-align: center; background: var(--bg); border: 2px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+  .part b { display: block; line-height: 1.25; }
+  .part span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.3; }
+
+  .step { display: none; }
+  #s1:checked ~ .stage .step1, #s2:checked ~ .stage .step2, #s3:checked ~ .stage .step3,
+  #s4:checked ~ .stage .step4, #s5:checked ~ .stage .step5, #s6:checked ~ .stage .step6 { display: block; }
+  .step p { margin: 16px 20px 0; font-size: 18px; }
+
+  /* The line shows the direction even when nothing moves */
+  .move { --start: calc((var(--from) - .5) / var(--parts) * 100%); --end: calc((var(--to) - .5) / var(--parts) * 100%); position: relative; height: 64px; margin-top: 14px; color: var(--go); }
+  .move.bad { color: var(--bad); }
+  .move::before { content: ""; position: absolute; top: 31px; left: var(--start); right: calc(100% - var(--end)); border-top: 2px dashed currentColor; }
+  .move.back::before { left: var(--end); right: calc(100% - var(--start)); }
+  .move::after { content: "▶"; position: absolute; top: 32px; left: var(--end); transform: translate(-50%, -50%); line-height: 1; }
+  .move.back::after { content: "◀"; }
+  .packet { position: absolute; z-index: 1; top: 14px; left: var(--start); transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: currentColor; font-size: 14px; font-weight: 600; white-space: nowrap; animation: travel 3.5s ease-in-out infinite; }
+  .packet span { color: var(--on); }
+  @keyframes travel { 0%, 12% { left: var(--start); } 65%, 100% { left: var(--end); } }
+  @media (prefers-reduced-motion: reduce) { .packet { animation: none; left: calc((var(--start) + var(--end)) / 2); } }
+
+  dt { font-weight: 600; margin-top: 10px; }
+  dd { margin: 0; color: var(--muted); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>How an order reaches the oven</h1>
+  <p class="lede">Orders placed after midnight never get baked. Pick a step to see where they get lost.</p>
+
+  <div class="flow">
+    <input type="radio" name="step" id="s1" checked><label for="s1">1. Order</label>
+    <input type="radio" name="step" id="s2"><label for="s2">2. Confirm</label>
+    <input type="radio" name="step" id="s3"><label for="s3">3. Goes wrong</label>
+
+    <div class="stage" style="--parts:3">
+      <div class="parts">
+        <div class="part"><b>Customer</b><span>Orders on the website</span></div>
+        <div class="part"><b>Order book</b><span>Remembers every order</span></div>
+        <div class="part"><b>Kitchen</b><span>Bakes what it's sent</span></div>
+      </div>
+      <div class="step step1">
+        <div class="move" style="--from:1;--to:2"><div class="packet"><span>2 loaves</span></div></div>
+        <p>The customer places an order, and the order book saves it.</p>
+      </div>
+      <div class="step step2">
+        <div class="move back" style="--from:2;--to:1"><div class="packet"><span>Order confirmed</span></div></div>
+        <p>The customer is told the order went through.</p>
+      </div>
+      <div class="step step3">
+        <div class="move bad" style="--from:2;--to:3"><div class="packet"><span>Yesterday's list</span></div></div>
+        <p><strong>The problem:</strong> after midnight, the kitchen is still sent yesterday's list, so the new order is never baked.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>What should happen instead</h2>
+  <p>The kitchen should always get today's list, whatever time the order arrives.</p>
+
+  <h2>Words used here</h2>
+  <dl>
+    <dt>Order book</dt><dd>The database that stores orders.</dd>
+  </dl>
+
+  <footer>Goes with the GitHub issue, which has the full details.</footer>
+</main>
+</body>
+</html>
