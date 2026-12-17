@@ -149,5 +149,5 @@ Rules for HTML artifacts, and why:
 - Plain language and short sentences. No filler such as "This issue aims to…".
 - Use concrete numbers where you have them ("about 8 agenda items in 45 minutes").
 - Don't invent facts, dates, owners or numbers to fill a template. Put real unknowns under open questions.
-- Always include the open questions. Look for decisions the source leaves to the team, such as who it's for, what's in scope, and what must keep working. Ask them as questions, don't answer them. On proposals and research tasks they matter as much as the task list, because they're what people reply to.
+- Always include the open questions. Look for decisions the source leaves to the team, such as who it's for, what's in scope, and what must keep working. Ask them as questions, don't answer them. Write them in everyday words, because they sit near the top where everyone reads: "Should other apps still hear when an app changes channel?", not a function or constant name. Put any code names under Technical details. On proposals and research tasks they matter as much as the task list, because they're what people reply to.
 - Don't @-mention anyone unless the user names them. Mentions notify real people.
