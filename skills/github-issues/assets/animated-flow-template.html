@@ -20,7 +20,7 @@
 <title>How an order reaches the oven</title>
 <style>
   :root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --card: #f6f8fa; --go: #0969da; --bad: #cf222e; --on: #ffffff; }
-  @media (prefers-color-scheme: dark) {
+  @\media (prefers-color-scheme: dark) {
     :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --card: #151b23; --go: #4493f8; --bad: #f85149; --on: #0d1117; }
   }
   * { box-sizing: border-box; }
@@ -56,8 +56,8 @@
   .move.back::after { content: "◀"; }
   .packet { position: absolute; z-index: 1; top: 14px; left: var(--start); transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: currentColor; font-size: 14px; font-weight: 600; white-space: nowrap; animation: travel 3.5s ease-in-out infinite; }
   .packet span { color: var(--on); }
-  @keyframes travel { 0%, 12% { left: var(--start); } 65%, 100% { left: var(--end); } }
-  @media (prefers-reduced-motion: reduce) { .packet { animation: none; left: calc((var(--start) + var(--end)) / 2); } }
+  @\keyframes travel { 0%, 12% { left: var(--start); } 65%, 100% { left: var(--end); } }
+  @\media (prefers-reduced-motion: reduce) { .packet { animation: none; left: calc((var(--start) + var(--end)) / 2); } }
 
   dt { font-weight: 600; margin-top: 10px; }
   dd { margin: 0; color: var(--muted); }

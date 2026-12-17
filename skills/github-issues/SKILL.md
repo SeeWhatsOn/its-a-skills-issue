@@ -140,6 +140,7 @@ Write the page for someone who doesn't code, in the same order as the issue: the
 Rules for HTML artifacts, and why:
 - **Keep the issue body complete on its own.** HTML opens as source first and readers must choose Preview, which shows a warning. Many won't click, and readers who aren't signed in to GitHub get only raw code with no Preview button. So essentials never live only in the artifact.
 - **Make it self-contained.** Inline the CSS and images, and don't use CDNs or remote fonts. The preview is sandboxed, and external requests may be blocked or look suspicious.
+- **Write `@\media` and `@\keyframes`, with a backslash.** GitHub shows the page's source and turns `@media` and `@keyframes` into @-mentions of real GitHub accounts. The backslash stops that, and browsers read it the same way.
 - **Animate with CSS, not JavaScript.** Scripts may not run in the sandbox. Keep the page readable when nothing moves, because some readers turn motion off.
 - The templates already follow these rules, and work in light and dark mode. Replace all of their example text.
 - Mention the artifact in the body with one line, such as "📎 Visual overview attached as an artifact."
